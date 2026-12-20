@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesla authorization complete</title></head><body>
+<h1>Authorization complete</h1>
+<p id="msg">Reading the authorization code from the address bar…</p>
+<p><button id="copy" hidden>Copy callback URL</button></p>
+<p>This page sends nothing anywhere. The code is short-lived, so paste the
+callback URL into the secure input right away rather than into chat.</p>
+<script>
+const q = new URLSearchParams(location.search);
+const msg = document.getElementById('msg'), btn = document.getElementById('copy');
+if (q.get('error')) { msg.textContent = 'Tesla returned an error: ' + q.get('error'); }
+else if (q.get('code')) {
+  msg.textContent = 'Code received. Copy this page URL and hand it to the setup script.';
+  btn.hidden = false;
+  btn.onclick = () => navigator.clipboard.writeText(location.href).then(() => btn.textContent = 'Copied');
+} else { msg.textContent = 'No code in the URL. Start the authorization link again.'; }
+</script></body></html>
